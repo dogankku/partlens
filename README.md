@@ -22,25 +22,27 @@ Sadece fotoğrafla yapılan 3D tarama milimetre mertebesinde hata verir; bir rul
 
 | | |
 |---|---|
-| ![Fotoğraf](examples/kose-kapagi/fotograflar/2_ic_taraf.jpg) | ![SolidCraft modeli](examples/kose-kapagi/solidcraft_ustten.png) |
-| Girdi: telefon fotoğrafı | Çıktı: SolidCraft'ta parametrik model |
+| ![Fotoğraf](examples/kose-kapagi/fotograflar/2_ic_taraf.jpg) | ![Parametrik model](examples/kose-kapagi/model_ustten.png) |
+| Girdi: telefon fotoğrafı | Çıktı: parametrik 3D model |
 
 - **Yapı (fotoğraftan):** dik ikizkenar üçgen, içi boş kapak, 3 kademeli vida bossu, dış yüzde kademeli delikler, yuvarlatılmış uç.
 - **Kumpas ölçüleri:** uzun kenar 106 mm, yükseklik 30 mm, et 2 mm, dış delik Ø8, vida deliği Ø4.
 - **Ders:** Fotoğraftan çıkan oranlar doğru çıktı (yükseklik/uzunluk 0,28 → gerçek 0,283), ama yalnızca fotoğrafa dayalı ölçek tahmini %55 saptı. Tek bir kumpas ölçüsü modeli doğru ölçeğe oturttu.
-- **Doğrulama:** SolidCraft ve bağımsız bir OpenCascade modeli aynı hacmi verdi (21.826 / 21.830 mm³, fark %0,02).
+- **Doğrulama:** İki farklı CAD çekirdeğiyle kurulan modeller aynı hacmi verdi (21.826 / 21.830 mm³, fark %0,02).
 
 | Dosya | Ne işe yarar |
 |---|---|
-| `kose_kapagi.json` | Parçayı adım adım kuran SolidCraft komut dosyası (14 parametre) |
-| `kose_kapagi.sc` | SolidCraft tasarım dosyası; parametreler panelinden ölçüler değiştirilebilir |
+| `kose_kapagi.json` | Parçayı adım adım kuran komut dosyası (14 parametre) |
+| `kose_kapagi.sc` | Düzenlenebilir tasarım dosyası; parametreler panelinden ölçüler değiştirilebilir |
 | `kose_kapagi.step` | Diğer CAD programları için |
 | `kose_kapagi.stl` | 3D baskı için |
 | `kumpas_olculeri.json` | Kullanılan ölçü seti |
 
-## Çalıştırma
+## Gereksinimler
 
-PartLens, CAD motoru olarak açık kaynak [SolidCraft](https://github.com/tangency-labs/solidcraft)'ı kullanır.
+- CAD motoru: açık kaynak [SolidCraft](https://github.com/tangency-labs/solidcraft) (`solidcraft-cli`). `.json` ve `.sc` dosyaları onunla açılır ve çalıştırılır.
+
+## Çalıştırma
 
 ```bash
 # Modeli kur ve ölç (dosya yazmadan)
@@ -55,7 +57,7 @@ solidcraft-cli run --in examples/kose-kapagi/kose_kapagi.sc \
   --param hipotenus=120 --param derinlik=40 --out buyuk.step
 ```
 
-`tools/` klasöründe SolidCraft olmadan da çalışan bağımsız bir doğrulama modeli (`build123d`, OpenCascade) ve önizleme çizici var:
+`tools/` klasöründe ayrı bir CAD çekirdeğiyle çalışan bağımsız bir doğrulama modeli (`build123d`, OpenCascade) ve önizleme çizici var:
 
 ```bash
 pip install build123d pyvista
@@ -67,8 +69,6 @@ python tools/onizleme.py kose_kapagi.stl onizleme.png
 
 Bkz. [docs/yol-haritasi.md](docs/yol-haritasi.md).
 
-## Lisans ve atıf
+## Lisans
 
-PartLens'in kendi kodu ve örnekleri MIT lisanslıdır (bkz. [LICENSE](LICENSE)).
-
-PartLens, SolidCraft altyapısı üzerine kurulmuştur. SolidCraft, SolidCraft geliştiricilerinin projesidir ve MIT veya Apache-2.0 lisanslıdır. PartLens bağımsız bir projedir; SolidCraft ile bağlantılı değildir ve SolidCraft tarafından desteklenmez. SolidCraft adı, logosu ve ikonları SolidCraft Brand Licence kapsamındadır ve bu repoda kullanılmaz. Ayrıntılar için [NOTICE](NOTICE) dosyasına bakın.
+PartLens'in kendi kodu ve örnekleri MIT lisanslıdır (bkz. [LICENSE](LICENSE)). Kullanılan üçüncü taraf yazılımlar için [NOTICE](NOTICE) dosyasına bakın.
