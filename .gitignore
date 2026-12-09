@@ -4,3 +4,8 @@ __pycache__/
 target/
 *.tmp
 .DS_Store
+
+# Lisans: özel anahtar ve üretilen lisanslar ASLA depoya girmez
+license/partlens_private.pem
+*.pem
+hwids.txt
