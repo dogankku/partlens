@@ -1,0 +1,15 @@
+PartLens
+Copyright (c) 2026 dogankku
+
+PartLens uses SolidCraft (https://github.com/tangency-labs/solidcraft) as its CAD
+engine. SolidCraft is Copyright (c) the SolidCraft maintainers and is licensed under
+the MIT License or the Apache License 2.0, at your option. SolidCraft's source code
+is not included in this repository; it is used as an external tool.
+
+PartLens is an independent project. It is not affiliated with, endorsed by or
+sponsored by the SolidCraft maintainers. The SolidCraft name, logo and app icon are
+covered by the SolidCraft Brand Licence and are used here only to refer to
+SolidCraft.
+
+The validation model in tools/ uses build123d (Apache-2.0) and OpenCascade (LGPL-2.1
+with exception), installed separately.
